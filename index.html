@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siz Uchun Maxsus</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ASOSIY SOZLAMALAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Mobil uchun ko'k soyani yo'qotadi */
+        }
+
+        body {
+            min-height: 100vh;
+            /* To'q va jozibali binafsha-indigo gradient foni */
+            background: linear-gradient(135deg, #070512 0%, #0c0922 50%, #140d30 100%);
+            color: #f4f4f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            padding: 0 20px;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* HEADER & FOOTER */
+        header {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #a78bfa;
+            opacity: 0.8;
+        }
+
+        /* Yashirin Yulduzcha Tugmasi */
+        .secret-star-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a78bfa;
+            font-size: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .secret-star-btn:hover, .secret-star-btn:active {
+            color: #fb7185;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(251, 113, 133, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #52525b;
+        }
+
+        /* ASOSIY KONTEYNER STRUKTURASI (Mobilbop) */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr; /* Mobilda 1ta ustun */
+            gap: 32px;
+            align-items: center;
+            flex-grow: 1;
+            padding: 10px 0;
+        }
+
+        /* Kompyuterlar uchun 2ta ustun formatiga o'tish */
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 5fr 7fr;
+                gap: 40px;
+            }
+        }
+
+        /* CHAP TOMON: MENYU */
+        .menu-side {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a78bfa;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .main-title {
+            font-size: 36px;
+            font-weight: 300;
+            color: #f4f4f5;
+        }
+
+        @media (min-width: 768px) {
+            .main-title {
+                font-size: 46px;
+            }
+        }
+
+        .menu-desc {
+            font-size: 12px;
+            color: #a1a1aa;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .buttons-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* PREMIUM TUGMALAR (Shisha effekti va sensorga mos) */
+        .menu-btn {
+            width: 100%;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: block;
+        }
+
+        .menu-btn:hover, .menu-btn:active {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(167, 139, 250, 0.4);
+        }
+
+        .btn-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .btn-title {
+            font-size: 17px;
+            font-weight: 500;
+            color: #e4e4e7;
+        }
+
+        .menu-btn:hover .btn-title {
+            color: #c084fc;
+        }
+
+        .btn-badge {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .btn-text {
+            font-size: 11.5px;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        /* O'NG TOMON: SHISHA EKRAN (Telefonda ham ixcham bo'ladi) */
+        .display-screen {
+            min-height: 380px;
+            height: auto;
+            width: 100%;
+            background: rgba(18, 15, 38, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .display-screen {
+                height: 440px;
+                padding: 40px;
+            }
+        }
+
+        /* DINAMIK KONTENTLAR */
+        .content-block {
+            width: 100%;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .content-block.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .icon-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            background: rgba(167, 139, 250, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 18px;
+            color: #a78bfa;
+        }
+
+        .screen-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a78bfa;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .screen-text-large {
+            font-size: 20px;
+            font-weight: 300;
+            font-style: italic;
+            color: #f4f4f5;
+            line-height: 1.5;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .screen-text-large {
+                font-size: 24px;
+            }
+        }
+
+        .line-divider {
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+            margin: 16px auto;
+        }
+
+        .screen-text-small {
+            font-size: 12.5px;
+            color: #a1a1aa;
+            font-weight: 300;
+            line-height: 1.5;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+
+        /* INTERAKTIV TEST ELEMENTLARI */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 300px;
+            margin: 16px auto 0 auto;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e4e4e7;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .quiz-option:hover, .quiz-option:active {
+            background: rgba(167, 139, 250, 0.15);
+            border-color: rgba(167, 139, 250, 0.4);
+        }
+
+        /* Qayta urinish tugmasi */
+        .retry-btn {
+            margin-top: 16px;
+            background: none;
+            border: none;
+            color: #a78bfa;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Maxsus She'r */
+        .poem-title { color: #f43f5e; }
+        .poem-box {
+            border-top: 1px solid rgba(244, 63, 94, 0.15);
+            border-bottom: 1px solid rgba(244, 63, 94, 0.15);
+            padding: 20px 0;
+            margin: 14px 0;
+            color: #ffe4e6;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Eskizlar &bull; Maxsus</div>
+        <button onclick="switchContent('heart')" class="secret-star-btn">✦</button>
+    </header>
+
+    <main class="container">
+        
+        <div class="menu-side">
+            <div>
+                <span class="subtitle">— Yurakdan satrlar</span>
+                <h1 class="main-title serif">Sizga Atab...</h1>
+                <p class="menu-desc">Bu yerda siz uchun yozilgan maxsus bo'limlar bor. Ularni birma-bir ochib ko'ring.</p>
+            </div>
+
+            <div class="buttons-stack">
+                <button onclick="switchContent('eyes')" class="menu-btn">
+                    <div class="btn-header">
+                        <span class="btn-title serif">✨ Bir og'iz so'z</span>
+                        <span class="btn-badge">O'qish</span>
+                    </div>
+                    <p class="btn-text">Siz haqingizda xayolimga kelgan eng birinchi fikr.</p>
+                </button>
+
+                <button onclick="switchContent('dialogue')" class="menu-btn">
+                    <div class="btn-header">
+                        <span class="btn-title serif">💭 Kichik Savol-Javob</span>
+                        <span class="btn-badge">Interaktiv</span>
+                    </div>
+                    <p class="btn-text">Siz va men haqimda kichik va qiziqarli o'yin.</p>
+                </button>
+
+                <button onclick="switchContent('wish')" class="menu-btn">
+                    <div class="btn-header">
+                        <span class="btn-title serif">🤍 Mening istagim</span>
+                        <span class="btn-badge">Ko'rish</span>
+                    </div>
+                    <p class="btn-text">Sizga bo'lgan eng toza va samimiy tilagim.</p>
+                </button>
+            </div>
+        </div>
+
+        <div class="display-screen">
+            
+            <div id="content-welcome" class="content-block active">
+                <div class="icon-circle">✨</div>
+                <h2 class="serif" style="font-size: 24px; margin-bottom: 10px;">Xush kelibsiz</h2>
+                <p class="screen-text-small">
+                    Chap tomondagi bo'limlarni tanlang. Bu sahifa faqat bitta inson — ya'ni siz uchun yozildi.
+                </p>
+            </div>
+
+            <div id="content-eyes" class="content-block">
+                <span class="screen-title">Tug'ilgan tuyg'u</span>
+                <p class="screen-text-large serif">
+                    "Dunyoda milliardlab insonlar bor, lekin ba'zida faqat birgina insonning borligi butun dunyoni to'ldirib turgandek tuyuladi. Siz o'sha insonsiz."
+                </p>
+                <div class="line-divider"></div>
+                <p class="screen-text-small">
+                    Siz bilan gaplashgan har bir daqiqam men uchun eng qadrli vaqtga aylanib bormoqda. Buni sizga aytishni xohladim.
+                </p>
+            </div>
+
+            <div id="content-dialogue" class="content-block">
+                <span class="screen-title">Kichik Savol</span>
+                
+                <div id="quiz-box">
+                    <p class="serif" style="font-size: 20px; color: #e4e4e7; margin-bottom: 4px;">Sizningcha, insonni eng baxtli qiladigan narsa nima?</p>
+                    <div class="quiz-container">
+                        <button onclick="answerQuiz(1)" class="quiz-option">Boylik va yuqori mavqe</button>
+                        <button onclick="answerQuiz(2)" class="quiz-option">Sayohatlar va doimiy erkinlik</button>
+                        <button onclick="answerQuiz(3)" class="quiz-option">O'zi uchun qadrli inson bilan bo'lish</button>
+                    </div>
+                </div>
+
+                <div id="result-1" class="quiz-answer-block" style="display: none;">
+                    <p class="serif italic" style="font-size: 22px; color: #f43f5e; margin-bottom: 10px;">"Balki shundaydir..."</p>
+                    <p class="screen-text-small">
+                        Mavqe va muvaffaqiyat yaxshi, albatta. Lekin men uchun siz bilan oddiygina suhbat qurish dunyoning eng katta boyligidan ham qadrliroq.
+                    </p>
+                    <button onclick="resetQuiz()" class="retry-btn">Boshqa javobni tanlash</button>
+                </div>
+
+                <div id="result-2" class="quiz-answer-block" style="display: none;">
+                    <p class="serif italic" style="font-size: 22px; color: #38bdf8; margin-bottom: 10px;">"Erkinlik go'zal..."</p>
+                    <p class="screen-text-small">
+                        Dunyo kezish ajoyib! Ammo inson qayerga bormasin, yuragiga yaqin insonini o'ylasa, o'sha joy eng go'zal maskanga aylanadi. Mening xayolimda esa doim sizsiz.
+                    </p>
+                    <button onclick="resetQuiz()" class="retry-btn">Boshqa javobni tanlash</button>
+                </div>
+
+                <div id="result-3" class="quiz-answer-block" style="display: none;">
+                    <p class="serif italic" style="font-size: 22px; color: #c084fc; margin-bottom: 10px;">"Mutloq haqiqat..."</p>
+                    <p class="screen-text-small">
+                        Mening javobim ham aynan shunday! Siz bilan o'tgan har bir lahza, har bir muloqot menga chinakam baxtni his ettiradi. Rahmat borligingiz uchun.
+                    </p>
+                    <button onclick="resetQuiz()" class="retry-btn">Boshqa javobni tanlash</button>
+                </div>
+            </div>
+
+            <div id="content-wish" class="content-block">
+                <span class="screen-title">Samimiy istak</span>
+                <p class="screen-text-large serif">
+                    "Sizning tabassumingiz dunyodagi eng go'zal narsa. Mening istagim — nima bo'lishidan qat'i nazar, ko'zlaringiz doim baxtdan porlab tursin."
+                </p>
+                <div class="line-divider"></div>
+                <p class="screen-text-small">
+                    Agar hayotingizda ozgina bo'lsa ham g'amginlik his qilsangiz, ushbu saytni oching va unutmang: siz men uchun judayam qadrli insonsiz.
+                </p>
+            </div>
+
+            <div id="content-heart" class="content-block">
+                <span class="screen-title poem-title">Faqat sizga atalgan satrlar</span>
+                <div class="serif poem-box">
+                    <p style="margin-bottom: 6px;">"Ismingizni tunda takrorlar yurak,</p>
+                    <p style="margin-bottom: 6px;">Sizsiz bu dunyoning borligi bo'lak.</p>
+                    <p style="margin-bottom: 6px;">Har bir satrim ichra yashirin tuyg'u,</p>
+                    <p>Sizga baxt sog'inib uradi yurak."</p>
+                </div>
+                <p class="screen-text-small" style="color: #64748b; font-size: 11px;">
+                    Bu yashirin sahifa edi. Uni topganingizdan xursandman. 🤍
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        Siz uchun chin dildan tayyorlandi &bull; &copy; 2026
+    </footer>
+
+    <script>
+        let currentId = 'welcome';
+
+        function switchContent(targetId) {
+            if (currentId === targetId) return;
+
+            const currentBlock = document.getElementById(`content-${currentId}`);
+            currentBlock.style.opacity = '0';
+            currentBlock.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                currentBlock.classList.remove('active');
+                
+                const targetBlock = document.getElementById(`content-${targetId}`);
+                targetBlock.classList.add('active');
+                
+                setTimeout(() => {
+                    targetBlock.style.opacity = '1';
+                    targetBlock.style.transform = 'translateY(0)';
+                }, 50);
+
+                // Agar boshqa bo'limga o'tsa, testni ham dastlabki holatga qaytaradi
+                if (targetId !== 'dialogue') {
+                    resetQuiz();
+                }
+
+                currentId = targetId;
+
+                // MOBIL QURILMALAR UCHUN: Tugma bosilganda ekran avtomatik ravishda pastdagi shisha ekranga silliq siljiydi
+                if (window.innerWidth < 768) {
+                    document.querySelector('.display-screen').scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 300);
+        }
+
+        function answerQuiz(option) {
+            // Savollar qutisini yashirish
+            document.getElementById('quiz-box').style.display = 'none';
+            
+            // Hamma javob bloklarini berkitib turish
+            const answers = document.querySelectorAll('.quiz-answer-block');
+            answers.forEach(el => el.style.display = 'none');
+            
+            // Tanlangan variantga mos javobni ochish
+            const selectedAnswer = document.getElementById(`result-${option}`);
+            selectedAnswer.style.display = 'block';
+            setTimeout(() => {
+                selectedAnswer.style.opacity = '1';
+            }, 50);
+        }
+
+        function resetQuiz() {
+            // O'yinni boshlang'ich holatiga qaytarish
+            document.getElementById('quiz-box').style.display = 'block';
+            const answers = document.querySelectorAll('.quiz-answer-block');
+            answers.forEach(el => {
+                el.style.display = 'none';
+                el.style.opacity = '0';
+            });
+        }
+    </script>
+</body>
+</html>
